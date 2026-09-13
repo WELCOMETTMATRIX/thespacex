@@ -64,9 +64,9 @@ export function Painting({ artwork, position, rotationY, highlighted }: Props) {
       <mesh position={[0, 0, 0.02]} userData={{ artworkId: artwork.id }}>
         <planeGeometry args={[W, H]} />
         {texture ? (
-          <meshStandardMaterial map={texture} roughness={0.65} toneMapped={false} />
+          <meshBasicMaterial key="art" map={texture} toneMapped={false} />
         ) : (
-          <meshStandardMaterial color="#dcd9d3" roughness={0.9} />
+          <meshStandardMaterial key="blank" color="#dcd9d3" roughness={0.9} />
         )}
       </mesh>
       {/* highlight glow when focused */}
