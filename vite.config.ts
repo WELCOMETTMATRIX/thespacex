@@ -5,8 +5,29 @@
 //     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import type { Plugin } from "vite";
+
+/**
+ * The dev-only devtools plugin injects a `data-tsd-source` prop into every JSX
+ * element. React Three Fiber treats unknown props as Three.js object paths and
+ * throws on them, which breaks the 3D gallery in dev. Strip the prop from the
+ * 3D scene modules only.
+ */
+function stripSourceTagsFromThreeScene(): Plugin {
+  return {
+    name: "strip-source-tags-from-three-scene",
+    enforce: "post",
+    apply: "serve",
+    transform(code, id) {
+      if (!id.includes("/src/components/gallery/")) return null;
+      if (!code.includes("data-tsd-source")) return null;
+      return { code: code.replace(/"data-tsd-source":\s*"[^"]*",?/g, ""), map: null };
+    },
+  };
+}
 
 export default defineConfig({
+  plugins: [stripSourceTagsFromThreeScene()],
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
