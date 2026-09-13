@@ -41,8 +41,13 @@ export function useGalleryInput(
     };
     const onUp = (e: KeyboardEvent) => input.keys.delete(e.code);
 
+    let lockedAt = 0;
+
     const onMouseMove = (e: MouseEvent) => {
       if (document.pointerLockElement !== el) return;
+      // Ignore the synthetic jump right after the pointer is captured.
+      if (performance.now() - lockedAt < 250) return;
+      if (Math.abs(e.movementX) > 200 || Math.abs(e.movementY) > 200) return;
       input.yaw -= e.movementX * 0.0022;
       input.pitch -= e.movementY * 0.0022;
       input.pitch = Math.max(-1.2, Math.min(1.2, input.pitch));
@@ -50,6 +55,7 @@ export function useGalleryInput(
 
     const onLockChange = () => {
       input.locked = document.pointerLockElement === el;
+      if (input.locked) lockedAt = performance.now();
       if (!input.locked) input.keys.clear();
     };
 
