@@ -1,3 +1,5 @@
+export type PricePoint = { label: string; value: number };
+
 export type Artwork = {
   id: string;
   name: string;
@@ -8,6 +10,13 @@ export type Artwork = {
   tokenId: string;
   openseaUrl: string;
   description: string;
+  /** Listing price in ETH, falls back to the collection floor. */
+  price: number | null;
+  currency: string;
+  /** true when price comes from an active listing rather than the floor */
+  listed: boolean;
+  /** price trend points used for the sparkline chart */
+  history: PricePoint[];
 };
 
 export type Room = {
@@ -15,6 +24,8 @@ export type Room = {
   name: string;
   description: string;
   bannerImage: string;
+  floorPrice: number | null;
+  history: PricePoint[];
   artworks: Artwork[];
 };
 
