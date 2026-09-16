@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { ExternalLink, Loader2, Search, X, Compass } from "lucide-react";
 import type { Artwork, Room } from "@/lib/gallery-types";
+import { formatPrice } from "./Painting";
+import { PriceChart } from "./PriceChart";
 
 type Props = {
   rooms: Room[];
