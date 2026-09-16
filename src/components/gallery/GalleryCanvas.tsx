@@ -28,7 +28,7 @@ export function GalleryCanvas() {
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const [selected, setSelected] = useState<Artwork | null>(null);
   const [playerRoom, setPlayerRoom] = useState(0);
-  const [locked, setLocked] = useState(false);
+  const [entered, setEntered] = useState(false);
   const [pinned, setPinned] = useState<Room[]>([]);
   const [teleport, setTeleport] = useState(0);
   const [searchError, setSearchError] = useState<string | null>(null);
