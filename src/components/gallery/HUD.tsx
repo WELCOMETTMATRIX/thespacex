@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { ExternalLink, Loader2, Search, X, Compass } from "lucide-react";
 import type { Artwork, Room } from "@/lib/gallery-types";
+import { formatPrice } from "./Painting";
+import { PriceChart } from "./PriceChart";
 
 type Props = {
   rooms: Room[];
@@ -96,7 +98,7 @@ export function HUD({
             <Compass className="mx-auto size-7 text-muted-foreground transition-colors group-hover:text-foreground" />
             <p className="mt-3 text-lg font-semibold text-foreground">Enter the gallery</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              WASD / arrows to walk · mouse to look · shift to sprint
+              WASD / arrows to walk · move or drag the mouse to look · shift to sprint
             </p>
             <p className="mt-0.5 text-sm text-muted-foreground">
               Click or E on a piece to inspect · Esc to release the cursor
@@ -121,7 +123,16 @@ export function HUD({
                 </p>
                 <h2 className="mt-1 text-2xl font-semibold text-foreground">{selected.name}</h2>
               </div>
-              <p className="line-clamp-6 text-sm leading-relaxed text-muted-foreground">
+              <div className="flex items-baseline gap-2">
+                <span className="text-xl font-semibold text-foreground">
+                  {formatPrice(selected.price, selected.currency)}
+                </span>
+                <span className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                  {selected.listed ? "Listed price" : "Collection floor"}
+                </span>
+              </div>
+              <PriceChart points={selected.history} currency={selected.currency} />
+              <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
                 {selected.description || "No description provided for this piece."}
               </p>
               <dl className="mt-auto grid grid-cols-2 gap-2 text-xs">

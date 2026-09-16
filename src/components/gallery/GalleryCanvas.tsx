@@ -28,7 +28,7 @@ export function GalleryCanvas() {
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const [selected, setSelected] = useState<Artwork | null>(null);
   const [playerRoom, setPlayerRoom] = useState(0);
-  const [locked, setLocked] = useState(false);
+  const [entered, setEntered] = useState(false);
   const [pinned, setPinned] = useState<Room[]>([]);
   const [teleport, setTeleport] = useState(0);
   const [searchError, setSearchError] = useState<string | null>(null);
@@ -78,10 +78,20 @@ export function GalleryCanvas() {
 
   useGalleryInput(containerRef, handleSelect);
 
+  // Leaving pointer lock (Esc) returns to the entrance overlay.
   useEffect(() => {
-    const onChange = () => setLocked(document.pointerLockElement === containerRef.current);
+    const onChange = () => {
+      if (!document.pointerLockElement) setEntered(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setEntered(false);
+    };
     document.addEventListener("pointerlockchange", onChange);
-    return () => document.removeEventListener("pointerlockchange", onChange);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerlockchange", onChange);
+      window.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   // touch look
@@ -161,8 +171,11 @@ export function GalleryCanvas() {
         onSearch={(slug) => void onSearch(slug)}
         loading={query.isFetching}
         error={searchError ?? apiError}
-        locked={locked}
-        onEnter={() => requestLook(containerRef.current)}
+        locked={entered}
+        onEnter={() => {
+          setEntered(true);
+          void requestLook(containerRef.current);
+        }}
         onJoy={(x, y) => {
           input.joy.x = x;
           input.joy.y = y;
