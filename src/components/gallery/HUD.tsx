@@ -121,7 +121,16 @@ export function HUD({
                 </p>
                 <h2 className="mt-1 text-2xl font-semibold text-foreground">{selected.name}</h2>
               </div>
-              <p className="line-clamp-6 text-sm leading-relaxed text-muted-foreground">
+              <div className="flex items-baseline gap-2">
+                <span className="text-xl font-semibold text-foreground">
+                  {formatPrice(selected.price, selected.currency)}
+                </span>
+                <span className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                  {selected.listed ? "Listed price" : "Collection floor"}
+                </span>
+              </div>
+              <PriceChart points={selected.history} currency={selected.currency} />
+              <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
                 {selected.description || "No description provided for this piece."}
               </p>
               <dl className="mt-auto grid grid-cols-2 gap-2 text-xs">
