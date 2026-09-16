@@ -143,3 +143,81 @@
     color: var(--color-foreground);
   }
 }
+
+/* Arcade token machine animations */
+@keyframes token-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes token-spin {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+@keyframes token-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes token-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes token-flash {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes token-chase {
+  0%,
+  100% {
+    background-color: var(--color-muted-foreground);
+    opacity: 0.3;
+  }
+  25% {
+    background-color: oklch(0.77 0.19 84);
+    opacity: 1;
+    box-shadow: 0 0 8px oklch(0.77 0.19 84 / 0.9);
+  }
+}
+
+@keyframes token-burst {
+  0% {
+    width: 4rem;
+    height: 4rem;
+    opacity: 1;
+  }
+  100% {
+    width: 16rem;
+    height: 16rem;
+    opacity: 0;
+  }
+}

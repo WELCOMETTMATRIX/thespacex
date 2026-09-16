@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { ExternalLink, Loader2, Search, X, Compass } from "lucide-react";
+import { ExternalLink, Loader2, Search, X } from "lucide-react";
 import type { Artwork, Room } from "@/lib/gallery-types";
 import { formatPrice } from "./Painting";
 import { PriceChart } from "./PriceChart";
+import { InsertTokenButton } from "./InsertTokenButton";
 
 type Props = {
   rooms: Room[];
@@ -91,19 +92,7 @@ export function HUD({
       {/* enter overlay */}
       {!locked && !selected && (
         <div className="pointer-events-auto absolute inset-0 flex items-center justify-center bg-background/45 backdrop-blur-[2px]">
-          <button
-            onClick={onEnter}
-            className="group rounded-2xl border border-border bg-card px-8 py-7 text-center shadow-lg transition-transform hover:-translate-y-0.5"
-          >
-            <Compass className="mx-auto size-7 text-muted-foreground transition-colors group-hover:text-foreground" />
-            <p className="mt-3 text-lg font-semibold text-foreground">Enter the gallery</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              WASD / arrows to walk · move or drag the mouse to look · shift to sprint
-            </p>
-            <p className="mt-0.5 text-sm text-muted-foreground">
-              Click or E on a piece to inspect · Esc to release the cursor
-            </p>
-          </button>
+          <InsertTokenButton onEnter={onEnter} />
         </div>
       )}
 
