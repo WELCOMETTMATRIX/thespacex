@@ -171,8 +171,11 @@ export function GalleryCanvas() {
         onSearch={(slug) => void onSearch(slug)}
         loading={query.isFetching}
         error={searchError ?? apiError}
-        locked={locked}
-        onEnter={() => requestLook(containerRef.current)}
+        locked={entered}
+        onEnter={() => {
+          setEntered(true);
+          void requestLook(containerRef.current);
+        }}
         onJoy={(x, y) => {
           input.joy.x = x;
           input.joy.y = y;
