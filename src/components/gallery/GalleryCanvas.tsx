@@ -78,10 +78,20 @@ export function GalleryCanvas() {
 
   useGalleryInput(containerRef, handleSelect);
 
+  // Leaving pointer lock (Esc) returns to the entrance overlay.
   useEffect(() => {
-    const onChange = () => setLocked(document.pointerLockElement === containerRef.current);
+    const onChange = () => {
+      if (!document.pointerLockElement) setEntered(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setEntered(false);
+    };
     document.addEventListener("pointerlockchange", onChange);
-    return () => document.removeEventListener("pointerlockchange", onChange);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerlockchange", onChange);
+      window.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   // touch look
