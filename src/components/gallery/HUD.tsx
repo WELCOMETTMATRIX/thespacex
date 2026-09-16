@@ -98,7 +98,7 @@ export function HUD({
             <Compass className="mx-auto size-7 text-muted-foreground transition-colors group-hover:text-foreground" />
             <p className="mt-3 text-lg font-semibold text-foreground">Enter the gallery</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              WASD / arrows to walk · mouse to look · shift to sprint
+              WASD / arrows to walk · move or drag the mouse to look · shift to sprint
             </p>
             <p className="mt-0.5 text-sm text-muted-foreground">
               Click or E on a piece to inspect · Esc to release the cursor
