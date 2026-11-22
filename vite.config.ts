@@ -30,7 +30,7 @@ export default defineConfig({
   plugins: [stripSourceTagsFromThreeScene()],
   vite: {
     server: {
-      allowedHosts: ["sb-5pafgerknhsq.vercel.run"],
+      allowedHosts: ["sb-5pafgerknhsq.vercel.run", "sb-1cjnno0wcl35.vercel.run"],
     },
   },
   nitro: { preset: "vercel" },
