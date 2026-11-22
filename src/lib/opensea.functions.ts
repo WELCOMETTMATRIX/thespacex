@@ -76,7 +76,10 @@ async function getStats(slug: string, key: string): Promise<Stats> {
 async function getListings(slug: string, key: string): Promise<Map<string, number>> {
   const map = new Map<string, number>();
   try {
-    const res = await osFetch(`/listings/collection/${encodeURIComponent(slug)}/best?limit=50`, key);
+    const res = await osFetch(
+      `/listings/collection/${encodeURIComponent(slug)}/best?limit=50`,
+      key,
+    );
     for (const l of (res["listings"] as RawListing[]) ?? []) {
       const cur = l.price?.current;
       const id = l.protocol_data?.parameters?.offer?.[0]?.identifierOrCriteria;
