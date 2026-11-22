@@ -70,9 +70,16 @@ export function InsertTokenButton({ onEnter }: { onEnter: () => void }) {
         </div>
 
         <p className="mt-4 text-center text-[11px] leading-relaxed text-muted-foreground">
-          WASD / arrows to walk · mouse to look · shift to sprint
-          <br />
-          Click or E on a piece to inspect · Esc to release cursor
+          <span className="sm:hidden">
+            Left stick to move · right stick to look
+            <br />
+            Tap an artwork to inspect
+          </span>
+          <span className="hidden sm:inline">
+            WASD / arrows to walk · mouse to look · shift to sprint
+            <br />
+            Click or E on a piece to inspect · Esc to release cursor
+          </span>
         </p>
       </div>
 

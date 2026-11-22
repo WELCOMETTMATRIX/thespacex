@@ -94,33 +94,6 @@ export function GalleryCanvas() {
     };
   }, []);
 
-  // touch look
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    let last: { x: number; y: number } | null = null;
-    const start = (e: TouchEvent) => {
-      const t = e.touches[0];
-      if (t) last = { x: t.clientX, y: t.clientY };
-    };
-    const move = (e: TouchEvent) => {
-      const t = e.touches[0];
-      if (!t || !last) return;
-      input.yaw -= (t.clientX - last.x) * 0.005;
-      input.pitch = Math.max(-1.2, Math.min(1.2, input.pitch - (t.clientY - last.y) * 0.005));
-      last = { x: t.clientX, y: t.clientY };
-    };
-    const end = () => (last = null);
-    el.addEventListener("touchstart", start, { passive: true });
-    el.addEventListener("touchmove", move, { passive: true });
-    el.addEventListener("touchend", end);
-    return () => {
-      el.removeEventListener("touchstart", start);
-      el.removeEventListener("touchmove", move);
-      el.removeEventListener("touchend", end);
-    };
-  }, []);
-
   const onSearch = useCallback(
     async (slug: string) => {
       setSearchError(null);
@@ -179,6 +152,10 @@ export function GalleryCanvas() {
         onJoy={(x, y) => {
           input.joy.x = x;
           input.joy.y = y;
+        }}
+        onLook={(x, y) => {
+          input.look.x = x;
+          input.look.y = y;
         }}
       />
     </div>
