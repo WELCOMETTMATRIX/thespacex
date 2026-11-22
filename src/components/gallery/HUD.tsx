@@ -202,7 +202,9 @@ function Joystick({ onJoy }: { onJoy: (x: number, y: number) => void }) {
     >
       <div
         className="absolute left-1/2 top-1/2 size-12 rounded-full bg-foreground/20"
-        style={{ transform: `translate(calc(-50% + ${knob.x * 32}px), calc(-50% + ${knob.y * 32}px))` }}
+        style={{
+          transform: `translate(calc(-50% + ${knob.x * 32}px), calc(-50% + ${knob.y * 32}px))`,
+        }}
       />
     </div>
   );
