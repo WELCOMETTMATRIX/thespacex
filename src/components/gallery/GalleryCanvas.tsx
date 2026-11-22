@@ -153,6 +153,10 @@ export function GalleryCanvas() {
           input.joy.x = x;
           input.joy.y = y;
         }}
+        onLook={(x, y) => {
+          input.look.x = x;
+          input.look.y = y;
+        }}
       />
     </div>
   );

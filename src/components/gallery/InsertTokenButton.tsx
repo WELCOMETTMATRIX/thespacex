@@ -71,7 +71,7 @@ export function InsertTokenButton({ onEnter }: { onEnter: () => void }) {
 
         <p className="mt-4 text-center text-[11px] leading-relaxed text-muted-foreground">
           <span className="sm:hidden">
-            Drag to look · use the joystick to walk
+            Left stick to move · right stick to look
             <br />
             Tap an artwork to inspect
           </span>

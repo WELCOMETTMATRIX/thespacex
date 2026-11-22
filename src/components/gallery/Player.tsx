@@ -29,6 +29,10 @@ export function Player({
     const delta = Math.min(rawDelta, 0.05);
     const cam = state.camera;
 
+    // Mobile right-stick camera look
+    input.yaw -= input.look.x * 1.8 * delta;
+    input.pitch = Math.max(-1.2, Math.min(1.2, input.pitch - input.look.y * 1.5 * delta));
+
     // mouse look
     cam.rotation.order = "YXZ";
     cam.rotation.y = input.yaw;

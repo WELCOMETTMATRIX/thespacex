@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ExternalLink, Loader2, Search, X } from "lucide-react";
 import type { Artwork, Room } from "@/lib/gallery-types";
 import { formatPrice } from "./Painting";
@@ -17,6 +17,7 @@ type Props = {
   locked: boolean;
   onEnter: () => void;
   onJoy: (x: number, y: number) => void;
+  onLook: (x: number, y: number) => void;
 };
 
 export function HUD({
@@ -31,6 +32,7 @@ export function HUD({
   locked,
   onEnter,
   onJoy,
+  onLook,
 }: Props) {
   const [query, setQuery] = useState("");
 
@@ -169,43 +171,77 @@ export function HUD({
         )}
       </div>
 
-      {/* mobile joystick */}
-      <Joystick onJoy={onJoy} />
+      {!selected && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] flex items-end justify-between px-[max(0.75rem,env(safe-area-inset-left))] sm:px-6 md:hidden">
+          <Joystick label="MOVE" hint="Walk" onMove={onJoy} />
+          <Joystick label="LOOK" hint="Camera" onMove={onLook} />
+        </div>
+      )}
     </div>
   );
 }
 
-function Joystick({ onJoy }: { onJoy: (x: number, y: number) => void }) {
-  const [origin, setOrigin] = useState<{ x: number; y: number } | null>(null);
+function Joystick({
+  label,
+  hint,
+  onMove,
+}: {
+  label: string;
+  hint: string;
+  onMove: (x: number, y: number) => void;
+}) {
   const [knob, setKnob] = useState({ x: 0, y: 0 });
+  const pointerId = useRef<number | null>(null);
+  const origin = useRef({ x: 0, y: 0 });
+
+  const reset = () => {
+    pointerId.current = null;
+    setKnob({ x: 0, y: 0 });
+    onMove(0, 0);
+  };
 
   return (
-    <div
-      className="pointer-events-auto absolute bottom-[calc(env(safe-area-inset-bottom)+1rem)] left-[max(1rem,env(safe-area-inset-left))] size-24 touch-none rounded-full border border-border/70 bg-card/75 backdrop-blur sm:size-28 md:hidden"
-      onTouchStart={(e) => {
-        const t = e.touches[0]!;
-        setOrigin({ x: t.clientX, y: t.clientY });
-      }}
-      onTouchMove={(e) => {
-        if (!origin) return;
-        const t = e.touches[0]!;
-        const x = Math.max(-1, Math.min(1, (t.clientX - origin.x) / 48));
-        const y = Math.max(-1, Math.min(1, (t.clientY - origin.y) / 48));
-        setKnob({ x, y });
-        onJoy(x, y);
-      }}
-      onTouchEnd={() => {
-        setOrigin(null);
-        setKnob({ x: 0, y: 0 });
-        onJoy(0, 0);
-      }}
-    >
+    <div className="pointer-events-auto flex flex-col items-center gap-1.5">
+      <span className="rounded-full border border-border/50 bg-card/75 px-2.5 py-1 text-[9px] font-semibold tracking-[0.18em] text-foreground/90 backdrop-blur">
+        {label} <span className="font-normal tracking-normal text-muted-foreground">· {hint}</span>
+      </span>
       <div
-        className="absolute left-1/2 top-1/2 size-12 rounded-full bg-foreground/20"
-        style={{
-          transform: `translate(calc(-50% + ${knob.x * 32}px), calc(-50% + ${knob.y * 32}px))`,
+        role="group"
+        aria-label={`${label.toLowerCase()} joystick: ${hint.toLowerCase()}`}
+        className="relative size-[5.5rem] touch-none rounded-full border border-border/70 bg-card/65 shadow-lg shadow-black/10 backdrop-blur sm:size-24"
+        onPointerDown={(event) => {
+          if (pointerId.current !== null) return;
+          pointerId.current = event.pointerId;
+          origin.current = { x: event.clientX, y: event.clientY };
+          event.currentTarget.setPointerCapture(event.pointerId);
+          setKnob({ x: 0, y: 0 });
+          onMove(0, 0);
         }}
-      />
+        onPointerMove={(event) => {
+          if (event.pointerId !== pointerId.current) return;
+          const x = Math.max(-1, Math.min(1, (event.clientX - origin.current.x) / 42));
+          const y = Math.max(-1, Math.min(1, (event.clientY - origin.current.y) / 42));
+          setKnob({ x, y });
+          onMove(x, y);
+        }}
+        onPointerUp={(event) => {
+          if (event.pointerId === pointerId.current) reset();
+        }}
+        onPointerCancel={(event) => {
+          if (event.pointerId === pointerId.current) reset();
+        }}
+        onLostPointerCapture={() => {
+          if (pointerId.current !== null) reset();
+        }}
+      >
+        <div className="absolute inset-2 rounded-full border border-border/30" />
+        <div
+          className="absolute left-1/2 top-1/2 size-10 rounded-full border border-border/60 bg-foreground/20 shadow-md"
+          style={{
+            transform: `translate(calc(-50% + ${knob.x * 25}px), calc(-50% + ${knob.y * 25}px))`,
+          }}
+        />
+      </div>
     </div>
   );
 }
