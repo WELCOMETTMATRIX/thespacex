@@ -37,7 +37,7 @@ export function HUD({
   return (
     <div className="pointer-events-none fixed inset-0 z-10 select-none">
       {/* top bar */}
-      <div className="flex items-start justify-between gap-4 p-4 md:p-6">
+      <div className="flex flex-col items-stretch gap-2 px-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] sm:flex-row sm:items-start sm:justify-between sm:gap-4 sm:p-4 md:p-6">
         <div className="rounded-xl border border-border/60 bg-card/80 px-4 py-3 shadow-sm backdrop-blur">
           <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
             OpenSea Metaverse Gallery
@@ -52,7 +52,7 @@ export function HUD({
         </div>
 
         <form
-          className="pointer-events-auto flex items-center gap-2 rounded-xl border border-border/60 bg-card/80 p-2 shadow-sm backdrop-blur"
+          className="pointer-events-auto flex w-full min-w-0 items-center gap-2 rounded-xl border border-border/60 bg-card/90 p-2 shadow-sm backdrop-blur sm:w-auto"
           onSubmit={(e) => {
             e.preventDefault();
             if (query.trim()) onSearch(query.trim());
@@ -63,11 +63,11 @@ export function HUD({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Jump to collection slug"
-            className="w-40 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground md:w-56"
+            className="h-10 w-0 min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground sm:w-40 sm:flex-none sm:text-sm md:w-56"
           />
           <button
             type="submit"
-            className="rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            className="min-h-10 shrink-0 rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
           >
             Go
           </button>
@@ -98,14 +98,14 @@ export function HUD({
 
       {/* artwork detail */}
       {selected && (
-        <div className="pointer-events-auto absolute inset-0 flex items-center justify-center bg-background/60 p-4 backdrop-blur-sm">
-          <div className="grid w-full max-w-3xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xl md:grid-cols-[1.1fr_1fr]">
+        <div className="pointer-events-auto absolute inset-0 flex items-start justify-center overflow-y-auto bg-background/60 px-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur-sm sm:items-center sm:p-4">
+          <div className="grid max-h-full w-full max-w-3xl overflow-y-auto rounded-2xl border border-border bg-card shadow-2xl md:grid-cols-[1.1fr_1fr]">
             <img
               src={selected.image}
               alt={selected.name}
-              className="h-56 w-full bg-muted object-cover md:h-full"
+              className="h-40 w-full bg-muted object-cover sm:h-56 md:h-full"
             />
-            <div className="flex flex-col gap-3 p-6">
+            <div className="flex flex-col gap-3 p-4 sm:p-6">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
                   {selected.collectionName}
@@ -156,7 +156,7 @@ export function HUD({
       )}
 
       {/* status */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-center">
+      <div className="absolute bottom-[calc(env(safe-area-inset-bottom)+1rem)] left-36 right-3 text-center sm:left-1/2 sm:right-auto sm:-translate-x-1/2">
         {loading && (
           <p className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/80 px-4 py-2 text-xs text-muted-foreground backdrop-blur">
             <Loader2 className="size-3.5 animate-spin" /> Hanging more collections…
@@ -181,7 +181,7 @@ function Joystick({ onJoy }: { onJoy: (x: number, y: number) => void }) {
 
   return (
     <div
-      className="pointer-events-auto absolute bottom-8 left-8 size-28 touch-none rounded-full border border-border/70 bg-card/60 backdrop-blur md:hidden"
+      className="pointer-events-auto absolute bottom-[calc(env(safe-area-inset-bottom)+1rem)] left-[max(1rem,env(safe-area-inset-left))] size-24 touch-none rounded-full border border-border/70 bg-card/75 backdrop-blur sm:size-28 md:hidden"
       onTouchStart={(e) => {
         const t = e.touches[0]!;
         setOrigin({ x: t.clientX, y: t.clientY });

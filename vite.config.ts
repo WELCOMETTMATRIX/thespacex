@@ -28,6 +28,11 @@ function stripSourceTagsFromThreeScene(): Plugin {
 
 export default defineConfig({
   plugins: [stripSourceTagsFromThreeScene()],
+  vite: {
+    server: {
+      allowedHosts: ["sb-5pafgerknhsq.vercel.run"],
+    },
+  },
   nitro: { preset: "vercel" },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
