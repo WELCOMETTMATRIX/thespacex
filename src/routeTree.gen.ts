@@ -10,33 +10,59 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DotwellKnownAiToolMemexcorpDotjsonRouteImport } from './routes/[.]well-known.ai-tool.memexcorp[.]json'
+import { Route as ApiPublicMemexcorpRouteImport } from './routes/api/public/memexcorp'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DotwellKnownAiToolMemexcorpDotjsonRoute =
+  DotwellKnownAiToolMemexcorpDotjsonRouteImport.update({
+    id: '/.well-known/ai-tool/memexcorp.json',
+    path: '/.well-known/ai-tool/memexcorp.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicMemexcorpRoute = ApiPublicMemexcorpRouteImport.update({
+  id: '/api/public/memexcorp',
+  path: '/api/public/memexcorp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/.well-known/ai-tool/memexcorp.json': typeof DotwellKnownAiToolMemexcorpDotjsonRoute
+  '/api/public/memexcorp': typeof ApiPublicMemexcorpRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/.well-known/ai-tool/memexcorp.json': typeof DotwellKnownAiToolMemexcorpDotjsonRoute
+  '/api/public/memexcorp': typeof ApiPublicMemexcorpRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/.well-known/ai-tool/memexcorp.json': typeof DotwellKnownAiToolMemexcorpDotjsonRoute
+  '/api/public/memexcorp': typeof ApiPublicMemexcorpRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/.well-known/ai-tool/memexcorp.json' | '/api/public/memexcorp'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/.well-known/ai-tool/memexcorp.json' | '/api/public/memexcorp'
+  id:
+    | '__root__'
+    | '/'
+    | '/.well-known/ai-tool/memexcorp.json'
+    | '/api/public/memexcorp'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DotwellKnownAiToolMemexcorpDotjsonRoute: typeof DotwellKnownAiToolMemexcorpDotjsonRoute
+  ApiPublicMemexcorpRoute: typeof ApiPublicMemexcorpRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +74,28 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.well-known/ai-tool/memexcorp.json': {
+      id: '/.well-known/ai-tool/memexcorp.json'
+      path: '/.well-known/ai-tool/memexcorp.json'
+      fullPath: '/.well-known/ai-tool/memexcorp.json'
+      preLoaderRoute: typeof DotwellKnownAiToolMemexcorpDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/memexcorp': {
+      id: '/api/public/memexcorp'
+      path: '/api/public/memexcorp'
+      fullPath: '/api/public/memexcorp'
+      preLoaderRoute: typeof ApiPublicMemexcorpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DotwellKnownAiToolMemexcorpDotjsonRoute:
+    DotwellKnownAiToolMemexcorpDotjsonRoute,
+  ApiPublicMemexcorpRoute: ApiPublicMemexcorpRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
