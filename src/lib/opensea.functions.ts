@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { Artwork, GalleryPage, PricePoint, Room } from "./gallery-types";
 import { PER_WALL } from "./gallery-types";
+import { MEMEXCORP, isMemexcorp, memexcorpNftsPath, memexcorpTokenUrl } from "./memexcorp";
 
 const API = "https://api.opensea.io/api/v2";
 const ROOMS_PER_PAGE = 4;
@@ -123,8 +124,8 @@ function toArtworks(
         contract: n.contract,
         tokenId: n.identifier,
         openseaUrl:
-          n.opensea_url || `https://opensea.io/assets/ethereum/${n.contract}/${n.identifier}`,
-        description: n.description || collection.description || "",
+          n.opensea_url || (isMemexcorp(collection.collection) ? memexcorpTokenUrl(n.identifier) : `https://opensea.io/assets/ethereum/${n.contract}/${n.identifier}`),
+        description: (isMemexcorp(collection.collection) ? "MEMEXCORP · Polygon · ERC-1155. " : "") + (n.description || collection.description || ""),
         price: price ?? null,
         currency: stats.symbol,
         listed: listed !== undefined,
@@ -135,7 +136,7 @@ function toArtworks(
 
 async function buildRoom(c: RawCollection, key: string): Promise<Room | null> {
   const [res, stats, listings] = await Promise.all([
-    osFetch(`/collection/${encodeURIComponent(c.collection)}/nfts?limit=30`, key),
+    osFetch(isMemexcorp(c.collection) ? memexcorpNftsPath(30) : `/collection/${encodeURIComponent(c.collection)}/nfts?limit=30`, key),
     getStats(c.collection, key),
     getListings(c.collection, key),
   ]);
@@ -196,7 +197,7 @@ export const getCollectionRoom = createServerFn({ method: "POST" })
     const key = process.env["OPENSEA_API_KEY"];
     if (!key) return { rooms: [], next: null, error: "Missing OpenSea API key" };
     try {
-      const slug = data.slug.trim().toLowerCase();
+      const slug = isMemexcorp(data.slug) ? MEMEXCORP.slug : data.slug.trim().toLowerCase();
       const c = (await osFetch(`/collections/${encodeURIComponent(slug)}`, key)) as RawCollection;
       const room = await buildRoom({ ...c, collection: c.collection || slug }, key);
       if (!room) return { rooms: [], next: null, error: "No artwork found" };
