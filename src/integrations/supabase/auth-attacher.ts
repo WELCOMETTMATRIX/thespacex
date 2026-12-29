@@ -6,10 +6,19 @@ import { supabase } from './client'
 // the browser never attaches the bearer token to serverFn RPCs.
 export const attachSupabaseAuth = createMiddleware({ type: 'function' }).client(
   async ({ next }) => {
-    const { data } = await supabase.auth.getSession()
-    const token = data.session?.access_token
-    return next({
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-    })
+    // Supabase is optional for this app. Skip session attachment when it is not
+    // configured, and never let an auth lookup failure block public server calls.
+    if (!import.meta.env['VITE_SUPABASE_URL'] || !import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY']) {
+      return next({})
+    }
+    try {
+      const { data } = await supabase.auth.getSession()
+      const token = data.session?.access_token
+      return next({
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      })
+    } catch {
+      return next({})
+    }
   },
 )

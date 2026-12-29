@@ -16,7 +16,12 @@ export const Route = createFileRoute("/api/public/memexcorp")({
       if (!key) return Response.json({ error: "OpenSea is not configured" }, { status: 503 });
       try {
         const { readMemexcorp } = await import("@/lib/memexcorp.server");
-        return Response.json(await readMemexcorp(parsed.data, key));
+        // Public read-only data: let the CDN absorb repeat lookups to protect the API key quota.
+        return Response.json(await readMemexcorp(parsed.data, key), {
+          headers: {
+            "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600",
+          },
+        });
       } catch {
         return Response.json({ error: "MEMEXCORP information is temporarily unavailable from OpenSea" }, { status: 502 });
       }

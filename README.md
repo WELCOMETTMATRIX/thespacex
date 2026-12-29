@@ -1,36 +1,88 @@
 # THE SPACE
 
-CREATE A 3D NFT GALLERY OF OPENSEA AND SHOULD LOAD ALL NFTS IN A INFINITY REMEBER SHOUDL BE PRO AND SHOWS ALL NFTS FROM OPENSEA =ADD CONTROLS AND EVERYTHING AND MAKE IT PRO AND USE OPENSEA API
-
-This project was built with [Lovable](https://lovable.dev).
+An infinite 3D NFT gallery you can walk through. Live OpenSea collections hang on the walls of a white-cube museum, and every piece can be inspected up close with live pricing and a price-history chart.
 
 **Live app**: https://thespacex.lovable.app
 
-## Build with Lovable
+## Features
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/57ef4076-f0bb-478b-9f67-a20370ce88ee).
+- Endless procedurally generated museum wings, streamed in pages as you walk
+- First-person controls: WASD / arrow keys to walk, mouse to look, Shift to sprint, E or click to inspect, Esc to return to the entrance
+- Touch joysticks on mobile
+- Collection search by OpenSea slug (also accepts the MEMEXCORP contract address or collection URL)
+- Floor price, best listing price and a price-trend chart per piece
+- Public, read-only JSON endpoint for MEMEXCORP NFTs: [`docs/memexcorp-tool.md`](docs/memexcorp-tool.md)
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## Tech stack
+
+- [TanStack Start](https://tanstack.com/start) + [TanStack Router](https://tanstack.com/router) + [TanStack Query](https://tanstack.com/query)
+- [React Three Fiber](https://r3f.docs.pmnd.rs/) / [three.js](https://threejs.org/) / [drei](https://drei.docs.pmnd.rs/)
+- [Tailwind CSS v4](https://tailwindcss.com/) and [shadcn/ui](https://ui.shadcn.com/)
+- [Vite](https://vite.dev/) with the Nitro Vercel preset
+- [OpenSea API v2](https://docs.opensea.io/)
+- [Zod](https://zod.dev/) for input validation
+
+## Getting started
+
+```sh
+bun install
+cp .env.example .env   # then fill in OPENSEA_API_KEY
+bun run dev
+```
+
+The dev server listens on http://localhost:8080.
+
+### Environment variables
+
+| Variable | Required | Exposure | Purpose |
+| --- | --- | --- | --- |
+| `OPENSEA_API_KEY` | yes | **server only** | OpenSea API v2 key used by the gallery server functions and the public API route |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID` | no | browser | Publishable Supabase config; only used to attach a session when one exists |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_PROJECT_ID` | no | server | Matching server-side publishable Supabase config |
+| `OPENSEA_TOOL_OWNER_ADDRESS` | no | server (public value) | Public Base wallet that owns the MEMEXCORP AI tool manifest |
+
+Notes:
+
+- Get an OpenSea key at https://docs.opensea.io/reference/api-keys.
+- `OPENSEA_API_KEY` is read only via `process.env` inside server functions and server routes. Never rename it with a `VITE_` prefix or reference it from a client component — Vite inlines `VITE_*` variables into the browser bundle.
+- The gallery runs without Supabase. If Supabase is not configured, the app simply skips session attachment.
+- `.env` and `.env.*` are gitignored. Only `.env.example` (with empty placeholders) is committed.
+
+## Scripts
+
+| Command | Description |
+| --- | --- |
+| `bun run dev` | Start the Vite dev server on port 8080 |
+| `bun run build` | Production build (Nitro, Vercel preset) |
+| `bun run preview` | Preview the production build |
+| `bun run lint` | ESLint |
+| `bun run format` | Prettier |
 
 ## Deploy on Vercel
 
-This project keeps the Lovable workflow intact and also supports Vercel deployment through the Nitro Vercel preset configured in `vite.config.ts`.
+1. Import this repository into Vercel with the project root at the repository root.
+2. Keep the existing Vite scripts: install with `bun install --frozen-lockfile`, build with `bun run build`.
+3. Add `OPENSEA_API_KEY` as a server environment variable for Preview and Production, then redeploy. Add the optional Supabase variables only if you want session support.
 
-1. Import this GitHub repository into Vercel and keep the project root at the repository root.
-2. Set the framework/build settings to the existing Vite scripts: install with `bun install --frozen-lockfile` and build with `bun run build` (or use the equivalent supported Bun commands in project settings).
-3. In Vercel Project Settings → Environment Variables, add `OPENSEA_API_KEY` for Preview and Production, then redeploy. Keep this key server-side; do not prefix it with `VITE_` or expose it in client code.
+## Project layout
 
-The OpenSea server functions already use `OPENSEA_API_KEY` for requests to OpenSea. Missing keys are reported by the gallery data call, and the app does not require a browser-side API key form. Add or rotate the secret through Vercel's Environment Variables form so it is not stored in the repository.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
 ```
+src/
+  components/gallery/   Three.js scene, player controller, HUD, price chart
+  lib/                  OpenSea server functions, MEMEXCORP helpers, shared types
+  integrations/supabase/ Publishable Supabase client (optional)
+  routes/               TanStack Start routes, including the public API and AI tool manifest
+  server.ts             SSR error-handling entry
+docs/                   API and tool-registration notes
+```
+
+## Security
+
+- All OpenSea requests happen on the server; the API key never reaches the browser.
+- Server-function inputs are validated with Zod and upstream URLs are constructed from a fixed base plus `encodeURIComponent`-escaped segments.
+- The public MEMEXCORP endpoint is read-only, accepts a bounded `limit` (1–50) and a strict JSON body.
+- Please report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)
