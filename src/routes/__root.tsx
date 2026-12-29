@@ -80,12 +80,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "THE SPACE — OpenSea NFT Gallery" },
       { name: "description", content: "Explore live OpenSea collections in THE SPACE NFT museum." },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "THE SPACE" },
       { property: "og:title", content: "THE SPACE — OpenSea NFT Gallery" },
       { property: "og:description", content: "Explore live OpenSea collections in THE SPACE NFT museum." },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:image", content: "/og-image.jpg" },
     ],
     links: [
       {
@@ -93,7 +94,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
+    // Vercel Web Analytics: only served by Vercel deployments, so skip it in local dev.
+    scripts: import.meta.env.PROD
+      ? [
+          {
+            children:
+              "window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };",
+          },
+          { src: "/_vercel/insights/script.js", defer: true },
+        ]
+      : [],
   }),
   shellComponent: RootShell,
   component: RootComponent,

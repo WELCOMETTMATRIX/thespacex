@@ -40,17 +40,25 @@ export function HUD({
     <div className="pointer-events-none fixed inset-0 z-10 select-none">
       {/* top bar */}
       <div className="flex flex-col items-stretch gap-2 px-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] sm:flex-row sm:items-start sm:justify-between sm:gap-4 sm:p-4 md:p-6">
-        <div className="rounded-xl border border-border/60 bg-card/80 px-4 py-3 shadow-sm backdrop-blur">
-          <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-            OpenSea Metaverse Gallery
-          </p>
-          <h1 className="mt-1 max-w-[16rem] truncate text-lg font-semibold text-foreground">
-            {currentRoom?.name ?? "Entrance Hall"}
-          </h1>
-          <p className="text-xs text-muted-foreground">
-            Wing {rooms.length ? Math.min(rooms.length, rooms.length) : 0} rooms loaded
-            {loading && " · loading more"}
-          </p>
+        <div className="flex items-center gap-3 rounded-xl border border-border/60 bg-card/80 py-3 pl-3 pr-4 shadow-sm backdrop-blur">
+          <img
+            src="/logo-mark.png"
+            alt=""
+            aria-hidden="true"
+            className="size-11 shrink-0 rounded-lg object-cover ring-1 ring-border/60"
+          />
+          <div className="min-w-0">
+            <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+              OpenSea Metaverse Gallery
+            </p>
+            <h1 className="mt-1 max-w-[16rem] truncate text-lg font-semibold text-foreground">
+              {currentRoom?.name ?? "Entrance Hall"}
+            </h1>
+            <p className="text-xs text-muted-foreground">
+              Wing {rooms.length ? Math.min(rooms.length, rooms.length) : 0} rooms loaded
+              {loading && " · loading more"}
+            </p>
+          </div>
         </div>
 
         <form
@@ -93,8 +101,15 @@ export function HUD({
 
       {/* enter overlay */}
       {!locked && !selected && (
-        <div className="pointer-events-auto absolute inset-0 flex items-center justify-center bg-background/45 backdrop-blur-[2px]">
-          <InsertTokenButton onEnter={onEnter} />
+        <div className="pointer-events-auto absolute inset-0 flex items-center justify-center bg-background/45 px-4 backdrop-blur-[2px]">
+          <div className="flex flex-col items-center gap-3">
+            <img
+              src="/logo.png"
+              alt="THE SPACE"
+              className="h-16 w-auto rounded-2xl shadow-lg ring-1 ring-border/40 sm:h-20"
+            />
+            <InsertTokenButton onEnter={onEnter} />
+          </div>
         </div>
       )}
 
