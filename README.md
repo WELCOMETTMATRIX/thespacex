@@ -1,93 +1,365 @@
-# THE SPACE
+# 🌌 THE SPACE
+### Infinite 3D NFT Gallery • OpenSea Integration • Digital Art Exploration
 
-An infinite 3D NFT gallery you can walk through. Live OpenSea collections hang on the walls of a white-cube museum, and every piece can be inspected up close with live pricing and a price-history chart.
+**Enter the museum. Discover digital art. Explore the NFT universe.**
 
-**Live app**: https://thespacex.lovable.app · https://v0-thespacex.vercel.app
+[![THE SPACE](https://img.shields.io/badge/THE%20SPACE-NFT%20UNIVERSE-7957FF)](https://v0-thespacex.vercel.app/)
+[![Platform](https://img.shields.io/badge/Platform-3D%20NFT%20Gallery-00BFFF)](https://v0-thespacex.vercel.app/)
+[![Integration](https://img.shields.io/badge/Integration-OpenSea-2081E2)](https://opensea.io/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## Features
+🌐 **Live Platform:** https://v0-thespacex.vercel.app/
 
-- Endless procedurally generated museum wings, streamed in pages as you walk
-- First-person controls: WASD / arrow keys to walk, mouse to look, Shift to sprint, E or click to inspect, Esc to return to the entrance
-- Touch joysticks on mobile
-- Collection search by OpenSea slug (also accepts the MEMEXCORP contract address or collection URL)
-- Floor price, best listing price and a price-trend chart per piece
-- Public, read-only JSON endpoint for MEMEXCORP NFTs: [`docs/memexcorp-tool.md`](docs/memexcorp-tool.md)
+🚀 **Alternative Deployment:** https://thespacex.lovable.app/
 
-## Tech stack
+---
 
-- [TanStack Start](https://tanstack.com/start) + [TanStack Router](https://tanstack.com/router) + [TanStack Query](https://tanstack.com/query)
-- [React Three Fiber](https://r3f.docs.pmnd.rs/) / [three.js](https://threejs.org/) / [drei](https://drei.docs.pmnd.rs/)
-- [Tailwind CSS v4](https://tailwindcss.com/) and [shadcn/ui](https://ui.shadcn.com/)
-- [Vite](https://vite.dev/) with the Nitro Vercel preset
-- [OpenSea API v2](https://docs.opensea.io/)
-- [Zod](https://zod.dev/) for input validation
+# 🌠 ABOUT THE SPACE
 
-## Getting started
+**THE SPACE** is an immersive 3D NFT gallery designed to transform how people discover, explore, and interact with digital collectibles.
 
-```sh
+Instead of browsing traditional NFT marketplaces through static lists and thumbnails, visitors enter an infinite virtual museum where digital artwork is displayed throughout procedurally generated exhibition spaces.
+
+Powered by live OpenSea collection data, THE SPACE brings NFT discovery, artwork inspection, market information, and interactive 3D exploration into one environment.
+
+Every gallery wall becomes an opportunity to discover something new.
+
+---
+
+# 🎯 PROJECT OBJECTIVES
+
+- Transform traditional NFT browsing into an immersive 3D experience.
+- Connect directly with OpenSea collection data.
+- Make NFT discovery more interactive and accessible.
+- Display real-time available NFT pricing information.
+- Provide artwork inspection and price-history visualization.
+- Build an expandable digital exhibition environment.
+- Support exploration across desktop and mobile devices.
+- Connect independent NFT projects and collections to a shared gallery experience.
+
+---
+
+# 🖼️ CORE PLATFORM FEATURES
+
+## 1. INFINITE 3D MUSEUM
+
+Explore a procedurally generated digital museum with continuously expanding exhibition wings.
+
+- Interactive 3D environments.
+- White-cube museum architecture.
+- NFT artwork displayed throughout the gallery.
+- Dynamically streamed exhibition sections.
+- First-person exploration.
+
+## 2. NFT EXPLORER
+
+Discover NFT collections through OpenSea integration.
+
+- Search collections using OpenSea slugs.
+- Search using supported collection URLs.
+- MEMEXCORP collection and contract-address lookup.
+- Retrieve NFT metadata.
+- Explore individual digital artworks.
+
+## 3. NFT INSPECTION SYSTEM
+
+Get closer to individual digital collectibles.
+
+- Detailed artwork inspection.
+- Collection information.
+- NFT metadata.
+- Available listing information.
+- Floor-price information.
+- Best listing price.
+- Price-trend visualization.
+
+## 4. LIVE MARKET DATA
+
+Explore available NFT market information through OpenSea API v2.
+
+The gallery displays supported market information, including:
+
+- Collection floor prices.
+- Best listing prices.
+- NFT pricing information.
+- Historical price trends where data is available.
+
+Market information depends on OpenSea API availability and collection coverage.
+
+## 5. FIRST-PERSON NAVIGATION
+
+Walk through the digital museum using interactive controls.
+
+**Desktop controls:**
+
+| Control | Action |
+|---|---|
+| WASD | Move around |
+| Arrow keys | Navigate |
+| Mouse | Look around |
+| Shift | Sprint |
+| E | Inspect artwork |
+| Click | Inspect artwork |
+| ESC | Return to entrance |
+
+**Mobile:**
+
+- Touch joysticks.
+- Mobile-friendly navigation.
+- Interactive artwork inspection.
+
+## 6. MEMEXCORP INTEGRATION
+
+THE SPACE includes dedicated MEMEXCORP NFT collection support.
+
+The integration provides:
+
+- Collection identification.
+- Polygon contract lookup.
+- NFT metadata retrieval.
+- OpenSea collection information.
+- Public read-only JSON endpoint.
+- AI tool manifest infrastructure.
+
+Documentation: [`docs/memexcorp-tool.md`](docs/memexcorp-tool.md)
+
+---
+
+# 🏗️ PLATFORM ARCHITECTURE
+
+THE SPACE combines modern web technologies with real-time NFT data and interactive 3D rendering.
+
+```text
+THE SPACE
+│
+├── 3D MUSEUM ENGINE
+│   ├── Procedural Museum Generation
+│   ├── Exhibition Wings
+│   ├── NFT Artwork Placement
+│   └── Interactive Environments
+│
+├── PLAYER SYSTEM
+│   ├── First-Person Movement
+│   ├── Mouse Navigation
+│   ├── Sprint Controls
+│   └── Mobile Touch Controls
+│
+├── NFT EXPLORER
+│   ├── Collection Search
+│   ├── NFT Metadata
+│   ├── Artwork Inspection
+│   └── Collection Information
+│
+├── OPENSEA INTEGRATION
+│   ├── OpenSea API v2
+│   ├── Floor Prices
+│   ├── Best Listings
+│   └── Price Information
+│
+├── MARKET VISUALIZATION
+│   ├── NFT Price Charts
+│   ├── Historical Trends
+│   └── Listing Information
+│
+├── MEMEXCORP INTEGRATION
+│   ├── Polygon Collection Lookup
+│   ├── Public NFT Endpoint
+│   └── AI Tool Manifest
+│
+└── PLATFORM INFRASTRUCTURE
+    ├── TanStack Start
+    ├── Vite
+    ├── Server Functions
+    └── Vercel Deployment
+```
+
+---
+
+# ⚙️ TECHNOLOGY STACK
+
+| Technology | Purpose |
+|---|---|
+| React 19 | User interface |
+| TanStack Start | Full-stack application |
+| TanStack Router | Application routing |
+| TanStack Query | Data management |
+| React Three Fiber | 3D rendering |
+| Three.js | 3D graphics engine |
+| Drei | 3D utilities |
+| Tailwind CSS v4 | Styling |
+| shadcn/ui | Interface components |
+| Vite | Development and build |
+| Nitro | Server deployment |
+| OpenSea API v2 | NFT data integration |
+| Zod | Input validation |
+| Supabase | Optional session integration |
+
+---
+
+# 🚀 GETTING STARTED
+
+Clone the repository:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/thespacex.git
+cd thespacex
+```
+
+Install dependencies:
+
+```bash
 bun install
-cp .env.example .env   # then fill in OPENSEA_API_KEY
+```
+
+Create your environment file:
+
+```bash
+cp .env.example .env
+```
+
+Configure your OpenSea API key.
+
+Start the development server:
+
+```bash
 bun run dev
 ```
 
-The dev server listens on http://localhost:8080.
+The development server runs at:
 
-### Environment variables
-
-| Variable                                                                         | Required | Exposure              | Purpose                                                                          |
-| -------------------------------------------------------------------------------- | -------- | --------------------- | -------------------------------------------------------------------------------- |
-| `OPENSEA_API_KEY`                                                                | yes      | **server only**       | OpenSea API v2 key used by the gallery server functions and the public API route |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID` | no       | browser               | Publishable Supabase config; only used to attach a session when one exists       |
-| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_PROJECT_ID`                | no       | server                | Matching server-side publishable Supabase config                                 |
-| `OPENSEA_TOOL_OWNER_ADDRESS`                                                     | no       | server (public value) | Public Base wallet that owns the MEMEXCORP AI tool manifest                      |
-| `PUBLIC_SITE_URL`                                                                | no       | server                | Public origin for the manifest endpoint; defaults to the request origin          |
-
-Notes:
-
-- Get an OpenSea key at https://docs.opensea.io/reference/api-keys.
-- `OPENSEA_API_KEY` is read only via `process.env` inside server functions and server routes. Never rename it with a `VITE_` prefix or reference it from a client component — Vite inlines `VITE_*` variables into the browser bundle.
-- The gallery runs without Supabase. If Supabase is not configured, the app simply skips session attachment.
-- `.env` and `.env.*` are gitignored. Only `.env.example` (with empty placeholders) is committed.
-
-## Scripts
-
-| Command             | Description                             |
-| ------------------- | --------------------------------------- |
-| `bun run dev`       | Start the Vite dev server on port 8080  |
-| `bun run build`     | Production build (Nitro, Vercel preset) |
-| `bun run preview`   | Preview the production build            |
-| `bun run test`      | Unit tests (Vitest)                     |
-| `bun run typecheck` | TypeScript check (`tsc --noEmit`)       |
-| `bun run lint`      | ESLint (includes Prettier)              |
-| `bun run format`    | Prettier                                |
-
-## Deploy on Vercel
-
-1. Import this repository into Vercel with the project root at the repository root.
-2. Keep the existing Vite scripts: install with `bun install --frozen-lockfile`, build with `bun run build`.
-3. Add `OPENSEA_API_KEY` as a server environment variable for Preview and Production, then redeploy. Add the optional Supabase variables only if you want session support.
-
-## Project layout
-
-```
-src/
-  components/gallery/   Three.js scene, player controller, HUD, price chart
-  lib/                  OpenSea server functions, MEMEXCORP helpers, shared types
-  integrations/supabase/ Publishable Supabase client (optional)
-  routes/               TanStack Start routes, including the public API and AI tool manifest
-  server.ts             SSR error-handling entry
-docs/                   API and tool-registration notes
+```text
+http://localhost:8080
 ```
 
-## Security
+---
 
-- All OpenSea requests happen on the server; the API key never reaches the browser.
-- Server-function inputs are validated with Zod and upstream URLs are constructed from a fixed base plus `encodeURIComponent`-escaped segments. Upstream NFT images and links are re-validated to `https:` before rendering.
-- The public MEMEXCORP endpoint is read-only, accepts a bounded `limit` (1–50), enforces an 8 KB streaming body limit (rejecting oversized request bodies with `413` even when `Content-Length` is absent), and uses a strict JSON schema.
-- Rate limiting by client IP (fixed window, in-memory per server instance): gallery page loads 60/min, collection search 20/min, public MEMEXCORP API 30/min (returns `429` with `Retry-After`). Serverless instances do not share limiter state, so treat this as a per-instance guard rather than a global quota; fronts on Vercel already distribute across instances.
-- Supabase service-role credentials are never imported by client code; the app only reads the publishable key in the browser.
-- Please report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
+# 🔑 ENVIRONMENT CONFIGURATION
 
-## License
+THE SPACE uses server-side OpenSea integration.
 
-[MIT](LICENSE)
+| Variable | Required | Purpose |
+|---|---|---|
+| `OPENSEA_API_KEY` | Yes | OpenSea API v2 access |
+| `VITE_SUPABASE_URL` | Optional | Supabase project URL |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Optional | Browser publishable key |
+| `VITE_SUPABASE_PROJECT_ID` | Optional | Supabase project ID |
+| `SUPABASE_URL` | Optional | Server Supabase URL |
+| `SUPABASE_PUBLISHABLE_KEY` | Optional | Server publishable key |
+| `SUPABASE_PROJECT_ID` | Optional | Server project ID |
+| `OPENSEA_TOOL_OWNER_ADDRESS` | Optional | Public Base owner wallet |
+| `PUBLIC_SITE_URL` | Optional | Public application origin |
+
+**Important:** Never expose `OPENSEA_API_KEY` through client-side code or a `VITE_` variable.
+
+Supabase is optional. The gallery can operate without Supabase session integration.
+
+---
+
+# 📦 AVAILABLE SCRIPTS
+
+| Command | Description |
+|---|---|
+| `bun run dev` | Start development server |
+| `bun run build` | Create production build |
+| `bun run build:dev` | Development-mode build |
+| `bun run preview` | Preview production build |
+| `bun run lint` | Run ESLint |
+| `bun run format` | Format project files |
+
+---
+
+# ☁️ DEPLOYMENT
+
+THE SPACE supports deployment through Vercel.
+
+### Vercel deployment
+
+1. Import the GitHub repository into Vercel.
+2. Set the project root to the repository root.
+3. Configure Bun as the package manager.
+4. Use `bun install --frozen-lockfile` for installation.
+5. Use `bun run build` for production builds.
+6. Add `OPENSEA_API_KEY` to server environment variables.
+7. Configure optional Supabase variables if session support is needed.
+8. Deploy and verify the production application.
+
+**Live deployment:**
+
+https://v0-thespacex.vercel.app/
+
+---
+
+# 🔐 SECURITY
+
+THE SPACE follows server-side integration practices to protect application infrastructure.
+
+- OpenSea API requests are performed through server functions and server routes.
+- API credentials are intended to remain server-side.
+- Server-function inputs are validated using Zod.
+- Upstream API paths use controlled URL construction.
+- NFT image and external link protocols are validated before rendering.
+- The MEMEXCORP public endpoint is read-only.
+- The public endpoint supports bounded pagination.
+- Supabase service-role credentials must never be exposed to browser code.
+- Environment files are excluded through Git ignore rules.
+
+Rate limiting and request-size protections should be verified against the deployed source version before being described as production guarantees.
+
+Security reporting: [`SECURITY.md`](SECURITY.md)
+
+---
+
+# 🗺️ DEVELOPMENT ROADMAP
+
+THE SPACE is designed to grow as an expandable digital NFT environment.
+
+- [x] Interactive 3D museum.
+- [x] Procedural exhibition generation.
+- [x] First-person navigation.
+- [x] Mobile touch controls.
+- [x] OpenSea API v2 integration.
+- [x] NFT collection search.
+- [x] Artwork inspection.
+- [x] NFT price information.
+- [x] Price-trend visualization.
+- [x] MEMEXCORP collection integration.
+- [x] Public read-only MEMEXCORP endpoint.
+- [x] AI tool manifest infrastructure.
+- [ ] Complete Base tool registration.
+- [ ] Expand supported NFT integrations.
+- [ ] Expand exhibition customization.
+- [ ] Introduce additional interactive museum experiences.
+
+---
+
+# 🤝 CONTRIBUTING
+
+Contributions, suggestions, and improvements are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Implement your changes.
+4. Test your modifications.
+5. Submit a pull request.
+
+Help expand the possibilities of immersive digital art exploration.
+
+---
+
+# 📜 LICENSE
+
+THE SPACE is released under the MIT License.
+
+See [`LICENSE`](LICENSE) for details.
+
+---
+
+# 🌌 EXPLORE THE SPACE
+
+**Enter a new dimension of NFT discovery.**
+
+🌐 **Live Platform:** https://v0-thespacex.vercel.app/
+
+🚀 **Alternative Deployment:** https://thespacex.lovable.app/
+
+**THE SPACE — Where Digital Art Meets Infinite Exploration.**
