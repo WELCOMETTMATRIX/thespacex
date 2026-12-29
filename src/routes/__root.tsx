@@ -81,6 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "THE SPACE — OpenSea NFT Gallery" },
       { name: "description", content: "Explore live OpenSea collections in THE SPACE NFT museum." },
       { name: "author", content: "THE SPACE" },
+      { name: "theme-color", content: "#000000" },
       { property: "og:title", content: "THE SPACE — OpenSea NFT Gallery" },
       { property: "og:description", content: "Explore live OpenSea collections in THE SPACE NFT museum." },
       { property: "og:type", content: "website" },
@@ -93,8 +94,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "icon", href: "/favicon.ico?v=3", type: "image/x-icon", sizes: "16x16 32x32 48x48" },
+      { rel: "icon", href: "/favicon-32x32.png?v=3", type: "image/png", sizes: "32x32" },
+      { rel: "icon", href: "/favicon-16x16.png?v=3", type: "image/png", sizes: "16x16" },
+      { rel: "icon", href: "/favicon-48x48.png?v=3", type: "image/png", sizes: "48x48" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=3", sizes: "180x180" },
+      { rel: "manifest", href: "/site.webmanifest" },
     ],
     // Vercel Web Analytics: only served by Vercel deployments, so skip it in local dev.
     scripts: import.meta.env.PROD
