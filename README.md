@@ -2,7 +2,7 @@
 
 An infinite 3D NFT gallery you can walk through. Live OpenSea collections hang on the walls of a white-cube museum, and every piece can be inspected up close with live pricing and a price-history chart.
 
-**Live app**: https://thespacex.lovable.app
+**Live app**: https://thespacex.lovable.app · https://v0-thespacex.vercel.app
 
 ## Features
 
@@ -40,6 +40,7 @@ The dev server listens on http://localhost:8080.
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID` | no | browser | Publishable Supabase config; only used to attach a session when one exists |
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_PROJECT_ID` | no | server | Matching server-side publishable Supabase config |
 | `OPENSEA_TOOL_OWNER_ADDRESS` | no | server (public value) | Public Base wallet that owns the MEMEXCORP AI tool manifest |
+| `PUBLIC_SITE_URL` | no | server | Public origin for the manifest endpoint; defaults to the request origin |
 
 Notes:
 

@@ -24,6 +24,16 @@ describe("MEMEXCORP identity", () => {
   test("requires a real owner wallet", () => {
     expect(() => createMemexcorpManifest("0x0000000000000000000000000000000000000000")).toThrow();
   });
+  test("points the manifest endpoint at the current deployment origin", () => {
+    const manifest = createMemexcorpManifest(
+      "0x1234567890abcdef1234567890abcdef12345678",
+      "https://v0-thespacex.vercel.app/some/path",
+    );
+    expect(manifest.endpoint).toBe("https://v0-thespacex.vercel.app/api/public/memexcorp");
+    expect(
+      createMemexcorpManifest("0x1234567890abcdef1234567890abcdef12345678", "javascript:alert(1)").endpoint,
+    ).toBe("https://thespacex.lovable.app/api/public/memexcorp");
+  });
   test("bounds requests and preserves pagination cursors", () => {
     expect(memexcorpInput.safeParse({ limit: 51 }).success).toBe(false);
     expect(memexcorpInput.safeParse({ limit: 0 }).success).toBe(false);
