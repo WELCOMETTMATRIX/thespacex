@@ -19,18 +19,29 @@ export function createMemexcorpManifest(creatorAddress: string, siteOrigin?: str
   return {
     type: "https://ercs.ethereum.org/ERCS/erc-8257#tool-manifest-v1",
     name: "memexcorp",
-    description: "Read live MEMEXCORP NFT metadata and paginated token information from OpenSea for its Polygon ERC-1155 contract. Tool registration is on Base; NFTs remain on Polygon.",
+    description:
+      "Read live MEMEXCORP NFT metadata and paginated token information from OpenSea for its Polygon ERC-1155 contract. Tool registration is on Base; NFTs remain on Polygon.",
     version: "1.0.0",
     endpoint: `${resolveSiteOrigin(siteOrigin)}/api/public/memexcorp`,
     creatorAddress: creatorAddress.toLowerCase(),
-    inputs: { type: "object", properties: {
-      cursor: { type: ["string", "null"], maxLength: 2048 },
-      limit: { type: "integer", minimum: 1, maximum: 50, default: 20 },
-    }, additionalProperties: false },
-    outputs: { type: "object", properties: {
-      collection: { type: "object" }, nfts: { type: "array", items: { type: "object" } },
-      next: { type: ["string", "null"] }, fetchedAt: { type: "string" },
-    }, required: ["collection", "nfts", "next", "fetchedAt"] },
+    inputs: {
+      type: "object",
+      properties: {
+        cursor: { type: ["string", "null"], maxLength: 2048 },
+        limit: { type: "integer", minimum: 1, maximum: 50, default: 20 },
+      },
+      additionalProperties: false,
+    },
+    outputs: {
+      type: "object",
+      properties: {
+        collection: { type: "object" },
+        nfts: { type: "array", items: { type: "object" } },
+        next: { type: ["string", "null"] },
+        fetchedAt: { type: "string" },
+      },
+      required: ["collection", "nfts", "next", "fetchedAt"],
+    },
     "io.memexcorp.nft": MEMEXCORP,
     "io.memexcorp.registrationChainId": 8453,
   };

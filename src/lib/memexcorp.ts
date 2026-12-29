@@ -10,15 +10,20 @@ export const MEMEXCORP = {
   openseaUrl: "https://opensea.io/collection/memexcorp",
 } as const;
 
-export const memexcorpInput = z.object({
-  cursor: z.string().min(1).max(2048).nullable().optional(),
-  limit: z.number().int().min(1).max(50).default(20),
-}).strict();
+export const memexcorpInput = z
+  .object({
+    cursor: z.string().min(1).max(2048).nullable().optional(),
+    limit: z.number().int().min(1).max(50).default(20),
+  })
+  .strict();
 
 export function isMemexcorp(query: string) {
   const normalized = query.trim().toLowerCase();
-  return normalized === MEMEXCORP.slug || normalized === MEMEXCORP.contract.toLowerCase() ||
-    normalized === MEMEXCORP.openseaUrl;
+  return (
+    normalized === MEMEXCORP.slug ||
+    normalized === MEMEXCORP.contract.toLowerCase() ||
+    normalized === MEMEXCORP.openseaUrl
+  );
 }
 
 export function memexcorpNftsPath(limit: number, cursor?: string | null) {
