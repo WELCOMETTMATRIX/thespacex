@@ -7,6 +7,8 @@ import { MEMEXCORP, isMemexcorp, memexcorpNftsPath, memexcorpTokenUrl } from "./
 const API = "https://api.opensea.io/api/v2";
 const ROOMS_PER_PAGE = 4;
 const NFTS_PER_ROOM = PER_WALL * 2;
+const UPSTREAM_TIMEOUT_MS = 20_000;
+const MISSING_KEY_ERROR = "OpenSea is not configured — set OPENSEA_API_KEY on the server.";
 
 type RawCollection = {
   collection: string;
@@ -42,6 +44,7 @@ type Stats = {
 async function osFetch(path: string, key: string) {
   const res = await fetch(`${API}${path}`, {
     headers: { accept: "application/json", "x-api-key": key },
+    signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`OpenSea ${res.status}`);
   return res.json() as Promise<Record<string, unknown>>;
@@ -160,7 +163,7 @@ export const getGalleryPage = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }): Promise<GalleryPage> => {
     const key = process.env["OPENSEA_API_KEY"];
-    if (!key) return { rooms: [], next: null, error: "Missing OpenSea API key" };
+    if (!key) return { rooms: [], next: null, error: MISSING_KEY_ERROR };
 
     try {
       const params = new URLSearchParams({
@@ -192,10 +195,12 @@ export const getGalleryPage = createServerFn({ method: "POST" })
 
 /** Loads one specific collection as a room (used by the search control). */
 export const getCollectionRoom = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => z.object({ slug: z.string().min(1) }).parse(input))
+  .inputValidator((input: unknown) =>
+    z.object({ slug: z.string().trim().min(1).max(200) }).parse(input),
+  )
   .handler(async ({ data }): Promise<GalleryPage> => {
     const key = process.env["OPENSEA_API_KEY"];
-    if (!key) return { rooms: [], next: null, error: "Missing OpenSea API key" };
+    if (!key) return { rooms: [], next: null, error: MISSING_KEY_ERROR };
     try {
       const slug = isMemexcorp(data.slug) ? MEMEXCORP.slug : data.slug.trim().toLowerCase();
       const c = (await osFetch(`/collections/${encodeURIComponent(slug)}`, key)) as RawCollection;

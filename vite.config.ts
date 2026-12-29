@@ -35,7 +35,7 @@ function stripSourceTagsFromThreeScene(): Plugin {
 const PREVIEW_HOST_SUFFIXES = [".vercel.run", ".v0.build", ".v0.app", ".v0.dev"];
 
 function allowedDevHosts(): string[] {
-  const extraHosts = (process.env.VITE_ALLOWED_HOSTS ?? "")
+  const extraHosts = (process.env["VITE_ALLOWED_HOSTS"] ?? "")
     .split(",")
     .map((host) => host.trim())
     .filter(Boolean);
