@@ -1,6 +1,18 @@
 import { MEMEXCORP } from "./memexcorp";
 
-export function createMemexcorpManifest(creatorAddress: string) {
+const DEFAULT_SITE_ORIGIN = "https://thespacex.lovable.app";
+
+function resolveSiteOrigin(origin: string | undefined): string {
+  if (!origin) return DEFAULT_SITE_ORIGIN;
+  try {
+    const url = new URL(origin);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.origin : DEFAULT_SITE_ORIGIN;
+  } catch {
+    return DEFAULT_SITE_ORIGIN;
+  }
+}
+
+export function createMemexcorpManifest(creatorAddress: string, siteOrigin?: string) {
   if (!/^0x[0-9a-fA-F]{40}$/.test(creatorAddress) || /^0x0{40}$/i.test(creatorAddress)) {
     throw new Error("A real tool-owner wallet address is required");
   }
@@ -9,7 +21,7 @@ export function createMemexcorpManifest(creatorAddress: string) {
     name: "memexcorp",
     description: "Read live MEMEXCORP NFT metadata and paginated token information from OpenSea for its Polygon ERC-1155 contract. Tool registration is on Base; NFTs remain on Polygon.",
     version: "1.0.0",
-    endpoint: "https://thespacex.lovable.app/api/public/memexcorp",
+    endpoint: `${resolveSiteOrigin(siteOrigin)}/api/public/memexcorp`,
     creatorAddress: creatorAddress.toLowerCase(),
     inputs: { type: "object", properties: {
       cursor: { type: ["string", "null"], maxLength: 2048 },

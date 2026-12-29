@@ -8,7 +8,7 @@ The gallery layout, room geometry, controls, and entrance are unchanged. Existin
 
 ## Registration on Base
 
-The uploaded SDK was reviewed; `@opensea/tool-sdk` is installed for development-time validation and registration. The requested skill installation was attempted but the installer failed at repository cloning due to the sandbox hook configuration restriction; it is not an activated skill. Activate it through Settings → Skills before asking the agent to use it.
+`@opensea/tool-sdk` is installed as a dev dependency for manifest validation and registration only; signing and its CLI dependencies stay out of the app runtime.
 
 Registration is not complete. The owner must provide their public Base wallet address and approve signing; do not use the Polygon NFT contract as a Base ownership gate. Set `OPENSEA_TOOL_OWNER_ADDRESS` to that public address. The manifest deliberately returns 503 until a real address is configured.
 
