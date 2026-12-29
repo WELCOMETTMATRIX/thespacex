@@ -26,11 +26,28 @@ function stripSourceTagsFromThreeScene(): Plugin {
   };
 }
 
+/**
+ * Preview hostnames rotate with every sandbox, so allowlist the Vercel-owned
+ * preview domains by suffix (a leading dot matches subdomains) instead of
+ * pinning individual sandbox IDs. Extra hosts can be added per environment
+ * through a comma-separated VITE_ALLOWED_HOSTS.
+ */
+const PREVIEW_HOST_SUFFIXES = [".vercel.run", ".v0.build", ".v0.app", ".v0.dev"];
+
+function allowedDevHosts(): string[] {
+  const extraHosts = (process.env.VITE_ALLOWED_HOSTS ?? "")
+    .split(",")
+    .map((host) => host.trim())
+    .filter(Boolean);
+
+  return [...new Set([...PREVIEW_HOST_SUFFIXES, ...extraHosts])];
+}
+
 export default defineConfig({
   plugins: [stripSourceTagsFromThreeScene()],
   vite: {
     server: {
-      allowedHosts: ["sb-5pafgerknhsq.vercel.run", "sb-1cjnno0wcl35.vercel.run"],
+      allowedHosts: allowedDevHosts(),
     },
   },
   nitro: { preset: "vercel" },
