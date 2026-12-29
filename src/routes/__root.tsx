@@ -83,7 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "THE SPACE" },
       { name: "theme-color", content: "#000000" },
       { property: "og:title", content: "THE SPACE — OpenSea NFT Gallery" },
-      { property: "og:description", content: "Explore live OpenSea collections in THE SPACE NFT museum." },
+      {
+        property: "og:description",
+        content: "Explore live OpenSea collections in THE SPACE NFT museum.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },

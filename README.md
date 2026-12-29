@@ -34,13 +34,13 @@ The dev server listens on http://localhost:8080.
 
 ### Environment variables
 
-| Variable | Required | Exposure | Purpose |
-| --- | --- | --- | --- |
-| `OPENSEA_API_KEY` | yes | **server only** | OpenSea API v2 key used by the gallery server functions and the public API route |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID` | no | browser | Publishable Supabase config; only used to attach a session when one exists |
-| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_PROJECT_ID` | no | server | Matching server-side publishable Supabase config |
-| `OPENSEA_TOOL_OWNER_ADDRESS` | no | server (public value) | Public Base wallet that owns the MEMEXCORP AI tool manifest |
-| `PUBLIC_SITE_URL` | no | server | Public origin for the manifest endpoint; defaults to the request origin |
+| Variable                                                                         | Required | Exposure              | Purpose                                                                          |
+| -------------------------------------------------------------------------------- | -------- | --------------------- | -------------------------------------------------------------------------------- |
+| `OPENSEA_API_KEY`                                                                | yes      | **server only**       | OpenSea API v2 key used by the gallery server functions and the public API route |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID` | no       | browser               | Publishable Supabase config; only used to attach a session when one exists       |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_PROJECT_ID`                | no       | server                | Matching server-side publishable Supabase config                                 |
+| `OPENSEA_TOOL_OWNER_ADDRESS`                                                     | no       | server (public value) | Public Base wallet that owns the MEMEXCORP AI tool manifest                      |
+| `PUBLIC_SITE_URL`                                                                | no       | server                | Public origin for the manifest endpoint; defaults to the request origin          |
 
 Notes:
 
@@ -51,13 +51,15 @@ Notes:
 
 ## Scripts
 
-| Command | Description |
-| --- | --- |
-| `bun run dev` | Start the Vite dev server on port 8080 |
-| `bun run build` | Production build (Nitro, Vercel preset) |
-| `bun run preview` | Preview the production build |
-| `bun run lint` | ESLint |
-| `bun run format` | Prettier |
+| Command             | Description                             |
+| ------------------- | --------------------------------------- |
+| `bun run dev`       | Start the Vite dev server on port 8080  |
+| `bun run build`     | Production build (Nitro, Vercel preset) |
+| `bun run preview`   | Preview the production build            |
+| `bun run test`      | Unit tests (Vitest)                     |
+| `bun run typecheck` | TypeScript check (`tsc --noEmit`)       |
+| `bun run lint`      | ESLint (includes Prettier)              |
+| `bun run format`    | Prettier                                |
 
 ## Deploy on Vercel
 
@@ -80,8 +82,10 @@ docs/                   API and tool-registration notes
 ## Security
 
 - All OpenSea requests happen on the server; the API key never reaches the browser.
-- Server-function inputs are validated with Zod and upstream URLs are constructed from a fixed base plus `encodeURIComponent`-escaped segments.
-- The public MEMEXCORP endpoint is read-only, accepts a bounded `limit` (1–50) and a strict JSON body.
+- Server-function inputs are validated with Zod and upstream URLs are constructed from a fixed base plus `encodeURIComponent`-escaped segments. Upstream NFT images and links are re-validated to `https:` before rendering.
+- The public MEMEXCORP endpoint is read-only, accepts a bounded `limit` (1–50), enforces an 8 KB streaming body limit (rejecting oversized request bodies with `413` even when `Content-Length` is absent), and uses a strict JSON schema.
+- Rate limiting by client IP (fixed window, in-memory per server instance): gallery page loads 60/min, collection search 20/min, public MEMEXCORP API 30/min (returns `429` with `Retry-After`). Serverless instances do not share limiter state, so treat this as a per-instance guard rather than a global quota; fronts on Vercel already distribute across instances.
+- Supabase service-role credentials are never imported by client code; the app only reads the publishable key in the browser.
 - Please report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ## License

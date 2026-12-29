@@ -9,6 +9,8 @@ Include the affected route or file, reproduction steps, and impact. We aim to ac
 ## Secret handling
 
 - `OPENSEA_API_KEY` is a server-only secret. It is read through `process.env` inside server functions and server routes only and must never be referenced from client code, prefixed with `VITE_`, or committed.
+- `SUPABASE_SERVICE_ROLE_KEY` (if ever used) is server-only as well and is only read in `src/integrations/supabase/client.server.ts`, which must never be imported from a client component.
+- Public OpenSea-backed endpoints are rate limited per client IP and reject oversized request bodies with a hard streaming byte cap.
 - Real credentials belong in environment variables of the hosting platform (for example Vercel Project Settings → Environment Variables) or in a local, untracked `.env` file.
 - `.env` and `.env.*` are gitignored; only `.env.example` with empty placeholders is version-controlled.
 - If a key is ever exposed (a commit, a screenshot, a log), rotate it immediately in the provider's dashboard.

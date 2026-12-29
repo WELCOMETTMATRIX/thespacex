@@ -11,7 +11,10 @@ export const Route = createFileRoute("/")({
         content:
           "Step inside an endless white-museum metaverse where live OpenSea collections hang on the walls. Walk, look and inspect any NFT in 3D.",
       },
-      { property: "og:title", content: "THE SPACE — 3D NFT Gallery, Walk Through OpenSea Collections" },
+      {
+        property: "og:title",
+        content: "THE SPACE — 3D NFT Gallery, Walk Through OpenSea Collections",
+      },
       {
         property: "og:description",
         content:
